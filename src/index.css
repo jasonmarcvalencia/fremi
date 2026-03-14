@@ -1,0 +1,149 @@
+@import url('https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,400;0,500;0,600;0,700;1,700;1,800&family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;1,400;1,500;1,600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 240 6% 4%;
+    --foreground: 80 8% 96%;
+
+    --card: 240 6% 7%;
+    --card-foreground: 80 8% 96%;
+
+    --popover: 240 6% 7%;
+    --popover-foreground: 80 8% 96%;
+
+    --primary: 17 100% 56%;
+    --primary-foreground: 240 6% 4%;
+
+    --secondary: 215 24% 27%;
+    --secondary-foreground: 80 8% 96%;
+
+    --muted: 215 24% 17%;
+    --muted-foreground: 215 16% 55%;
+
+    --accent: 17 100% 56%;
+    --accent-foreground: 240 6% 4%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 80 8% 96%;
+
+    --border: 215 24% 27%;
+    --input: 215 24% 20%;
+    --ring: 17 100% 56%;
+
+    --radius: 0px;
+
+    --sidebar-background: 240 6% 4%;
+    --sidebar-foreground: 80 8% 96%;
+    --sidebar-primary: 17 100% 56%;
+    --sidebar-primary-foreground: 240 6% 4%;
+    --sidebar-accent: 215 24% 17%;
+    --sidebar-accent-foreground: 80 8% 96%;
+    --sidebar-border: 215 24% 27%;
+    --sidebar-ring: 17 100% 56%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Exo 2', sans-serif;
+  }
+}
+
+@layer components {
+  .industrial-border {
+    border: 1px solid hsl(215 24% 27% / 0.15);
+  }
+
+  .font-headline {
+    font-family: 'Exo 2', sans-serif;
+    font-weight: 700;
+    font-style: italic;
+  }
+
+  .font-editorial {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+  }
+
+  .font-body {
+    font-family: 'Inter', sans-serif;
+  }
+
+  .teal-glow {
+    box-shadow: 0 0 30px hsl(17 100% 56% / 0.3), 0 0 60px hsl(17 100% 56% / 0.1);
+  }
+
+  .teal-glow-text {
+    text-shadow: 0 0 20px hsl(17 100% 56% / 0.4);
+  }
+
+  .section-padding {
+    @apply px-4 py-24 md:px-8;
+  }
+
+  .grid-overlay {
+    background-image: 
+      linear-gradient(hsl(215 24% 27% / 0.06) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(215 24% 27% / 0.06) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(240 6% 4%);
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(17 100% 56%);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(17 100% 46%);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: hsl(17 100% 56%) hsl(240 6% 4%);
+}
+
+/* Lenis smooth scroll */
+html.lenis, html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
